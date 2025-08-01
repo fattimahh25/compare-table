@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Document</title>
+</head>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #fafafa;
+    color: #333;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  select {
+    padding: 8px 12px;
+    margin: 0 10px 20px 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1.5px solid #ccc;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+  }
+
+  select:focus {
+    outline: none;
+    border-color: #007bff;
+  }
+
+  #result table {
+    width: 100%;
+    max-width: 700px;
+    border-collapse: collapse;
+    margin: 0 auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background-color: white;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  #result th, #result td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+  }
+
+  #result th {
+    background-color: #6c63ff;
+    color: white;
+    font-weight: 600;
+  }
+
+  #result td:first-child {
+    font-weight: 600;
+    background-color: #f4f4f4;
+    width: 25%;
+  }
+</style>
+
+<body>
+<h1> Compare Table</h1>
+
+<select id="p1">
+ <option value="">chocolate Cake</option>
+ <option value="0">vanilla Cake</option>
+ <option value="1">berry Cake</option>
+ <option value="2">cheese Cake</option>
+ <option value="3">milk Cake</option>
+ <option value="4">lava Cake</option>
+</select>
+
+<select id="p2">
+ <option value="">chocolate Cake</option>
+ <option value="0">vanilla Cake</option>
+ <option value="1">berry Cake</option>
+ <option value="2">cheese Cake</option>
+ <option value="3">milk Cake</option>
+ <option value="4">lava Cake</option>
+</select>
+
+<div id="result"></div>
+
+<script>
+
+let products = [
+  {
+    name: "chocolate Cake",
+    price: "$20",
+    description: "Rich and moist chocolate cake topped with chocolate ganache."
+  },
+  {
+    name: "vanilla Cake",
+    price: "$18",
+    description: "Classic vanilla sponge cake with creamy vanilla frosting."
+  },
+  {
+    name: "berry Cake",
+    price: "$22",
+    description: "Fresh berry-infused cake with layers of whipped cream."
+  },
+  {
+    name: "cheese Cake",
+    price: "$25",
+    description: "Smooth and creamy cheesecake with a buttery graham crust."
+  },
+  {
+    name: "milk Cake",
+    price: "$19",
+    description: "Traditional milk-based cake with a soft and sweet flavor."
+  },
+  {
+    name: "lava Cake",
+    price: "$23",
+    description: "Warm chocolate lava cake with a gooey molten center."
+  }
+];
+
+p1.onchange = p2.onchange = function(){
+ let x = products[p1.value], y = products[p2.value]
+ result.innerHTML = `
+ <table border="1" cellpadding="5">
+  <tr>
+   <th>Feautures</th>
+   <th>${x.name}</th>
+   <th>${y.name}</th>
+   </tr>
+   <tr>
+    <td>Price</td>
+    <td>${x.price}</td>
+    <td>${y.price}</td>
+    </tr>
+       <tr>
+    <td>Description</td>
+    <td>${x.description}</td>
+    <td>${y.description}</td>
+    </tr>
+    </table>`
+}
+</script>
+</body>
+</html>

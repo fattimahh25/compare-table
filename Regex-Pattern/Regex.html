@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta http-equiv="X-UA-Compatible" content="IE=edge">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Form Validation</title>
+ <style>
+  span {
+   color: red;
+  }
+ </style>
+</head>
+
+<body>
+ <center>
+  <h1>Registeration Form</h1>
+  <form onsubmit="return validation()">
+   <input type="text" placeholder="Enter Your Name" id="user"><br>
+   <span id="uerror"></span><br>
+   <input type="email" placeholder="Enter Your Email" id="email"><br>
+   <span id="eerror"></span><br>
+   <input type="text" placeholder="Enter Your Password" id="pass"><br>
+   <span id="perror"></span><br>
+   <input type="text" placeholder="Enter Your Confirm Password" id="cpass"><br>
+   <span id="cperror"></span><br>
+   <input type="text" placeholder="Enter Your Mobile Number" id="mob"><br>
+   <span id="moberror"></span><br>
+   <button>Submit</button>
+  </form>
+ </center>
+
+ <script>
+  function validation() {
+   var user = document.getElementById("user").value;
+   var email = document.getElementById("email").value;
+   var pass = document.getElementById("pass").value;
+   var cpass = document.getElementById("cpass").value;
+   var mob = document.getElementById("mob").value;
+
+   var usercheck = /^[A-Za-z. ]{3,}$/;
+   var emailcheck = /^[A-Za-z0-9_]{3,}@[A-Za-z]{3,}.[A-Za-z]{2,3}$/;
+   var passcheck = /^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[!@#$%^&*?~])[A-Za-z0-9!@#$$^&*]{8,}$/;
+   var mobcheck = /^[0-9]{11}$/;
+
+   if (usercheck.test(user)) {
+    document.getElementById("uerror").innerHTML = "";
+   }
+   else {
+    document.getElementById("uerror").innerHTML = "Invalid Username";
+    return false;
+   }
+   if (emailcheck.test(email)) {
+    document.getElementById("eerror").innerHTML = "";
+   }
+   else {
+    document.getElementById("eerror").innerHTML = "Invalid Email";
+    return false;
+   }
+   if (passcheck.test(pass)) {
+    document.getElementById("perror").innerHTML = "";
+   }
+   else {
+    document.getElementById("perror").innerHTML = "Please enter atleast 1 special character ,1 number and consist of 8 length";
+    return false;
+   }
+   if (cpass.match(pass)) {
+    document.getElementById("cperror").innerHTML = "";
+   }
+   else {
+    document.getElementById("cperror").innerHTML = "Password does not match";
+    return false;
+   }
+   if (mobcheck.test(mob)) {
+    document.getElementById("moberror").innerHTML = "";
+   }
+   else {
+    document.getElementById("moberror").innerHTML = "Invalid Mobile Numbers Length";
+    return false;
+   }
+  }
+ </script>
+</body>
+
+</html>
